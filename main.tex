@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The logarithmic loss in a two-parameter Gaussian Elton inequality}}
+\title{The logarithmic loss in a two-parameter\\ Gaussian Elton inequality}
+\author{Siyuan Li}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a sharp quantitative negative answer to Question 104 of Naor.
+The qualitative obstruction also follows from a theorem of Talagrand
+on infratype two. For $n=4^L$ we
+construct $n$ unit vectors in a finite-dimensional real $\ell_1$ space
+whose Gaussian sum has expected norm $\sqrt{2/\pi}\,(1+L/2)\sqrt n$.
+Among all subsets of size $m$, the best lower $\ell_1$ constant is
+exactly $2^{-\lceil\log_4 m\rceil}$. The same vectors obstruct the
+corresponding estimate for independent random signs.
+An integral inequality of Rudelson and Vershynin gives the matching
+order of the logarithmic loss for unit vectors. We also characterize
+the functions in Talagrand's selection problem. For positive
+nonincreasing functions $\xi$ the criterion is
+$\int_1^\infty \xi(u)\,du/\sqrt u<\infty$.
+\end{abstract}
+
+\section{The question and the result}
+
+Let $x_1,\ldots,x_n$ be unit vectors in a real Banach space $X$, and let
+$g_1,\ldots,g_n$ be independent standard real Gaussian variables.
+For $0<\delta<1$, suppose that
+\begin{equation}\label{eq:gaussian}
+E=\E\norm{\sum_{i=1}^n g_i x_i}_X\ge \delta n.
+\end{equation}
+Call $(s,t,J)$ admissible if $0<s,t\le 1$, $J\subseteq\{1,\ldots,n\}$,
+$|J|\ge sn$, and
+\begin{equation}\label{eq:lower}
+\norm{\sum_{i\in J}a_i x_i}_X
+\ge t\sum_{i\in J}|a_i| \qquad (a\in\R^n).
+\end{equation}
+Naor asks in \cite[Question 104]{Naor} whether some absolute $c>0$
+always guarantees an admissible triple with $t\sqrt{s}\ge c\delta$.
+We read the undefined upper limit $m$ in the Gaussian sum in that
+question as $n$. This agrees with the list of vectors, the indexing of
+$J$, and the use of one common index set in \cite[(158)--(161)]{Naor}.
+
+Rudelson and Vershynin \cite[Theorem 7.4]{RV} obtain
+$t\sqrt{s}\ge c_0\delta/(\log(2/\delta))^{3/2}$ for some absolute
+$c_0>0$ under more general hypotheses. Their size parameter is
+$\sqrt{s}$ in our notation, and their upper bound on the synthesis
+operator follows for unit vectors by the triangle inequality and
+Cauchy--Schwarz. We show that a loss of one power of the logarithm
+is necessary and sufficient for unit vectors.
+
+For $1\le m\le n$, define
+\[
+t_m=\max_{\substack{J\subseteq\{1,\ldots,n\}\\|J|=m}}
+\ \inf_{\substack{a\in\R^J\\ \sum_{i\in J}|a_i|=1}}
+\norm{\sum_{i\in J}a_i x_i}_X.
+\]
+By homogeneity this is the largest lower bound in
+\eqref{eq:lower} attainable on some $m$-element subset.
+
+\begin{theorem}\label{thm:main}
+For each integer $L\ge 1$ and $n=4^L$, there exist $n$ unit vectors
+in a finite-dimensional real $\ell_1$ space satisfying
+\begin{equation}\label{eq:main}
+\E\norm{\sum_{i=1}^n g_i x_i}_1
+=\sqrt{\frac{2}{\pi}}\left(1+\frac L2\right)\sqrt n,
+\qquad
+t_m=2^{-\lceil\log_4 m\rceil}\quad(1\le m\le n).
+\end{equation}
+The maximum of $t\sqrt{s}$ over all admissible triples is exactly
+$1/\sqrt n$.
+\end{theorem}
+
+\paragraph{A qualitative implication of earlier work.}
+The negative answer alone also follows from Talagrand's construction
+of a space of infratype two without type two \cite[Theorem~1.1]{Tal04}.
+Mendelson and Vershynin \cite[Section~3]{MV} discuss the corresponding
+obstruction to dimension-free comparison of the two constants.
+Suppose Naor's bound held with constant $c$. In a space of
+infratype two, every family of $m$ unit vectors admits signs with sum
+of norm at most $I\sqrt m$, for a fixed $I$. Applying these signs on the
+selected set gives $tm\le I\sqrt m$, where $m=|J|$. Since
+$\E|g_1|\le E\le n\E|g_1|$ by conditioning on $g_1$ and by the
+triangle inequality, $\delta=E/n$ belongs to $(0,1)$ and would give
+\[
+ cE/n\le t\sqrt s\le I/\sqrt n .
+\]
+This would imply Gaussian type two even for vectors of unequal norms.
+For nonzero $y_1,\ldots,y_d$ take $k_i=\lceil N\norm{y_i}^2\rceil$
+copies of $y_i/\norm{y_i}$, with $N$ a positive integer. Gaussian
+stability and the preceding estimate give
+\[
+ \E\norm{\sum_{i=1}^d g_i\sqrt{k_i/N}\,\frac{y_i}{\norm{y_i}}}
+ \le (I/c)\sqrt{\sum_{i=1}^d k_i/N}.
+\]
+Let $N$ tend to infinity. Convergence on the left holds in mean by
+the triangle inequality. Conditioning on the Gaussian signs and using
+Jensen's inequality yields
+\[
+ \sqrt{2/\pi}\,\E\norm{\sum_{i=1}^d\varepsilon_i y_i}
+ \le \E\norm{\sum_{i=1}^d g_i y_i}
+ \le (I/c)\Big(\sum_{i=1}^d\norm{y_i}^2\Big)^{1/2}
+\]
+for independent uniform signs $\varepsilon_i$. This is type two in
+the convention of \cite[(1.2)]{Tal04}, a contradiction.
+The construction below gives a quantitative obstruction in finite-dimensional
+$\ell_1$ and computes every $t_m$.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Use the complete rooted four-ary tree of depth $L$. The vertices at
+level $j$ are the $4^j$ words of length $j$ over $\{0,1,2,3\}$,
+including the empty word at level zero. Write $V$ for the vertex set.
+Identify the leaves with $\{1,\ldots,n\}$ in any order and let $p_j(i)$
+be the length-$j$ prefix of leaf $i$. Set
+\[
+w_j=
+\begin{cases}
+2^{-j-1} & 0\le j<L,\\
+2^{-L}   & j=L,
+\end{cases}
+\qquad
+x_i=\sum_{j=0}^L w_j e_{p_j(i)}\in X=\ell_1(V;\R),
+\]
+where $e_v$ denotes the coordinate unit vector at $v$.
+The weights telescope since $2^{-j-1}=2^{-j}-2^{-(j+1)}$, giving
+\begin{equation}\label{eq:tail}
+\sum_{j=q}^L w_j=2^{-q}\qquad(0\le q\le L).
+\end{equation}
+Taking $q=0$ proves that $\norm{x_i}_1=1$.
+
+\paragraph{The Gaussian sum.}
+At a vertex $v$ of level $j$, exactly $4^{L-j}$ leaves have prefix $v$.
+By independence, the sum of their Gaussian coefficients has the law
+of $2^{L-j}g_1$. Write
+$\gamma=\E|g_1|=2(2\pi)^{-1/2}\int_0^\infty u e^{-u^2/2}\,du=\sqrt{2/\pi}$.
+Summing the expected absolute values of the coordinates gives
+\begin{align*}
+\E\norm{\sum_{i=1}^n g_i x_i}_1
+&=\sum_{j=0}^L w_j\sum_{v\ \mathrm{at\ level}\ j}
+  \E\left|\sum_{i:\,p_j(i)=v}g_i\right|\\
+&=\gamma\sum_{j=0}^L w_j 4^j 2^{L-j}
+=\gamma\sqrt n\sum_{j=0}^L 2^j w_j\\
+&=\gamma\sqrt n\left(1+\frac L2\right).
+\end{align*}
+Every internal level contributes $\gamma\sqrt n/2$ and the leaf level
+contributes $\gamma\sqrt n$. Linearity of expectation suffices across levels.
+
+\paragraph{The exact lower constants.}
+Fix $m$ and write $q=\lceil\log_4 m\rceil$. For $m=1$ the assertion
+is immediate from normalization. Otherwise $1\le q\le L$ and
+$4^{q-1}<m\le 4^q$. In any set $J$ of $m$ leaves, two distinct leaves
+$i,h$ have the same length-$(q-1)$ prefix. Give them coefficients
+$1/2,-1/2$ and all other leaves coefficient zero. The paths cancel
+through level $q-1$, so \eqref{eq:tail} gives
+\[
+\tfrac12\norm{x_i-x_h}_1\le \sum_{j=q}^L w_j=2^{-q}.
+\]
+Thus $t_m\le 2^{-q}$. Conversely, choose a set $J$ of $m$ leaves with
+distinct length-$q$ prefixes, possible since there are $4^q$ prefixes.
+From level $q$ onward the paths of these leaves are pairwise disjoint.
+Keeping only these coordinates yields
+\[
+\norm{\sum_{i\in J}a_i x_i}_1
+\ge \sum_{j=q}^L w_j\sum_{i\in J}|a_i|
+=2^{-q}\sum_{i\in J}|a_i|.
+\]
+This proves the second identity in \eqref{eq:main}.
+
+For any admissible triple, $m=|J|\ge 1$ and
+\[
+t\sqrt s\le t_m\sqrt{m/n}
+=2^{-q}\sqrt{m/n}\le 1/\sqrt n.
+\]
+Equality holds for any singleton with $s=1/n$ and $t=1$.
+This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Consequences}
+
+\paragraph{Failure of the uniform estimate.}
+Set $\delta_L=\gamma(1+L/2)/\sqrt n$.
+Then $0<\delta_L<1$ since $1+L/2\le 2^L=\sqrt n$ and $\gamma<1$.
+The hypothesis \eqref{eq:gaussian} holds with equality, yet
+\[
+\max_{(s,t,J)\ \mathrm{admissible}}\frac{t\sqrt{s}}{\delta_L}
+=\frac{1}{\gamma(1+L/2)}.
+\]
+For every $c>0$ we can take $L$ large enough to make this strictly less
+than $c$. Moreover,
+$\log(1/\delta_L)=L\log 2-\log(\gamma(1+L/2))$.
+Thus along this sequence the best product has order
+$\delta_L/\log(1/\delta_L)$.
+
+\paragraph{Random signs.}
+Let $\varepsilon_1,\ldots,\varepsilon_n$ be independent uniform signs.
+For $S_m=\sum_{i=1}^m\varepsilon_i$, $1\le m\le n$, independence and
+symmetry give $\E S_m^2=m$ and
+$\E S_m^4=m+6\binom{m}{2}=3m^2-2m$, by retaining only monomials with
+even multiplicities. H\"older's inequality gives
+\[
+m=\E\bigl(|S_m|^{2/3}|S_m|^{4/3}\bigr)
+\le(\E|S_m|)^{2/3}(\E S_m^4)^{1/3},
+\qquad \E|S_m|\ge \sqrt{m/3}.
+\]
+Using $m=4^{L-j}$ at every level-$j$ vertex as in the Gaussian computation,
+we obtain
+\[
+\E\norm{\sum_{i=1}^n\varepsilon_i x_i}_1
+\ge \frac{1}{\sqrt3}\left(1+\frac L2\right)\sqrt n.
+\]
+Taking $\delta=(1+L/2)/\sqrt{3n}\in(0,1)$, the same deterministic
+maximum $1/\sqrt n$ gives $t\sqrt{s}/\delta\le\sqrt3/(1+L/2)$ for
+every admissible triple. Hence the analogous implication with independent
+uniform signs also fails.
+
+\section{A matching bound from the combinatorial dimension}
+
+For completeness we derive the matching estimate for unit vectors
+from \cite[Theorem 6.5]{RV}. For arbitrary data satisfying
+\eqref{eq:gaussian}, let
+\[
+A=\{(x^*(x_i))_{i=1}^n : x^*\in B_{X^*}\}\subseteq [-1,1]^n.
+\]
+This is a compact symmetric convex set, by restriction to the
+finite-dimensional span of the vectors and Hahn--Banach.
+For $u>0$, write $v(A,u)$ for the largest size of a set $J$ admitting
+thresholds $(h_i)_{i\in J}$ such that for every $B\subseteq J$ some
+$z\in A$ satisfies $z_i\ge h_i+u$ on $B$ and $z_i\le h_i$ on
+$J\setminus B$, as in \cite[p.~604]{RV}. Thus $v(A,u)\le n$ and
+$v(A,u)=0$ for $u>2$.
+
+If $d=v(A,u)>0$, take such a set $J$ of size $d$. For any coefficients
+$a_i$, use $B=\{i\in J:a_i\ge 0\}$ and then $J\setminus B$
+to obtain $z,z'\in A$, respectively. Since $(z-z')/2\in A$,
+\[
+\norm{\sum_{i\in J} a_i x_i}_X
+\ge \frac12\sum_{i\in J} a_i(z_i-z'_i)
+\ge \frac u2\sum_{i\in J}|a_i|.
+\]
+In particular $t_d\ge u/2$.
+
+By Hahn--Banach and \cite[Theorem 6.5, (6.9)]{RV}, for an absolute $C\ge 1$,
+\begin{equation}\label{eq:RV}
+\delta\sqrt n\le \frac E{\sqrt n}
+=\frac{1}{\sqrt n}\E\sup_{z\in A}\sum_{i=1}^n g_i z_i
+\le C\int_0^2\sqrt{v(A,u)}\,du.
+\end{equation}
+Take $b=\delta/(2C)$. The part below $b$ contributes at most
+$\delta\sqrt n/2$ after multiplication by $C$. Integration against
+$du/u$ on $[b,2]$ therefore gives some $u\in[b,2]$ with
+\[
+u\sqrt{v(A,u)}\ge \frac{\delta\sqrt n}{2C\log(2/b)}.
+\]
+For $d=v(A,u)$ and a witnessing set $J$, the admissible triple
+$s=d/n$, $t=u/2$, $J$ thus satisfies
+\[
+t\ge\frac{\delta}{4C},\qquad
+t\sqrt s\ge\frac{\delta}{4C\log(4C/\delta)}.
+\]
+This proves the claimed order. The tree examples give the converse
+even for every sufficiently small $\delta$, by choosing $L$ with
+$\delta_{L+1}<\delta\le\delta_L$ and using $\delta_L<2\delta_{L+1}$.
+
+Rudelson and Vershynin \cite[Proposition 6.6]{RV} already give a
+logarithmic gap between the normalized Rademacher supremum and
+$\sup_{u>0}u\sqrt{v(A,u)}$ for general bounded classes.
+Their construction uses a finite class. Passing to its symmetric convex
+hull can increase the combinatorial dimension. The path construction
+above gives the obstruction directly for unit vectors.
+
+A related critical sum appears in random matching on trees.
+For a balanced tree with branching factor four, edge ratio $1/2$ and
+depth $L$, the estimate of Abrahamson, Csaba and Shokoufandeh
+\cite[Theorem~1]{ACS} for two random multisets of $4^L$ leaves
+has order $L\,2^L$. In our setting the coefficients at the leaves are
+independent Gaussians, and the same tree also determines the best lower
+constant for each subset size.
+
+\section{The functions in Talagrand's selection problem}\label{sec:profile}
+
+We now let the required lower bound depend on the subset size, as in
+\cite[Corollary~1.2 and the following remark, p.~42]{Tal}, with Gaussian
+variables and $\|x_i\|\le1$. Given $\xi\colon[1,\infty)\to(0,\infty)$,
+call it admissible if there is a constant $K\ge1$ such that every such
+family with $E>0$ admits an integer $1\le m\le n$ with
+\begin{equation}\label{eq:admit}
+  m\ge \frac{E^2}{Kn}
+  \qquad\text{and}\qquad
+  t_m\ge \xi\left(\frac{Knm}{E^2}\right).
+\end{equation}
+Here $E$ is the Gaussian expectation and $t_m$ denotes the best lower
+constant on an $m$-element subset, as above. The upper $\ell_1$ estimate
+with constant one follows from the triangle inequality.
+
+\begin{theorem}\label{thm:profile}
+A positive nonincreasing function $\xi$ is admissible if and only if
+\begin{equation}\label{eq:integral}
+  \int_1^\infty \xi(u)\,\frac{du}{\sqrt u}<\infty .
+\end{equation}
+In particular, $u^{-1/2}(\log(eu))^{-p}$ is admissible for $p>1$
+and fails at $p=1$ and below.
+
+For an arbitrary positive function define, for $h>0$ and integers $m\ge1$,
+\[
+ b_h(m)=\min\bigl(\{1\}\cup
+ \{\xi(hk): k\in\mathbb N,\ 1\le k\le m,\ hk\ge1\}\bigr).
+\]
+Then $\xi$ is admissible if and only if
+\begin{equation}\label{eq:sample}
+  \sup_{h>0}\ \sqrt h\sum_{j=0}^\infty 2^j b_h(4^j)<\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first bound the Gaussian expectation in terms of the sequence
+$(t_m)$. This sequence is nonincreasing, since restricting a set
+preserves any valid lower estimate. The upper bound in \eqref{eq:RV} used only $\norm{x_i}\le1$.
+By the shattering argument above,
+$v(A,u)\ge m$ implies $u\le 2t_m$. Expanding
+$\sqrt{v}=\sum_{m=1}^{v}(\sqrt m-\sqrt{m-1})$ in the integral of
+\cite[Theorem~6.5]{RV} gives
+\begin{equation}\label{eq:profilebound}
+ \frac{E}{\sqrt n}
+ \le 2C\sum_{m=1}^n(\sqrt m-\sqrt{m-1})t_m
+ \le 4C\sum_{4^j\le n}2^j t_{4^j}.
+\end{equation}
+The second inequality groups $4^j\le m<4^{j+1}$.
+
+Let $B$ denote the supremum in \eqref{eq:sample}. If $B$ is finite,
+take $\sqrt K>4CB$ with $K\ge1$. Suppose \eqref{eq:admit} fails
+for a family with $E>0$, and put $h=Kn/E^2$. Then $t_m\le1$ and
+$t_m\le t_k<\xi(hk)$ whenever $k\le m$ and $hk\ge1$. Thus
+$t_m\le b_h(m)$ for every $m$. Multiplying \eqref{eq:profilebound}
+by $\sqrt h$ gives $\sqrt K\le4CB$, a contradiction.
+
+Conversely, suppose $B=\infty$ and fix any $K\ge1$. Choose $h>0$ and
+a finite $L\ge1$ such that
+\[
+  \frac{\sqrt{2/\pi}}{4}\sqrt h
+      \sum_{j=0}^L 2^j b_h(4^j)>\sqrt K .
+\]
+On the four-ary tree of depth $L$, put $T_j=b_h(4^j)/2$ for
+$0\le j\le L$, $T_{L+1}=0$, and give level $j$ weight $T_j-T_{j+1}$.
+These weights are nonnegative and the path norms are $T_0\le1/2$.
+The calculation by levels gives the expectation $E_0$ before scaling,
+\[
+  \frac{E_0}{\sqrt n}
+  =\sqrt{2/\pi}\sum_{j=0}^L 2^j(T_j-T_{j+1})
+  =\sqrt{2/\pi}\left(T_0+\frac12\sum_{j=1}^L2^j T_j\right)
+  > \sqrt{K/h}.
+\]
+Multiply every vector by $\rho=\sqrt{Kn/h}/E_0<1$.
+Now $E=\rho E_0$ gives exactly $Kn/E^2=h$. If $hm\ge1$, put
+$q=\lceil\log_4 m\rceil$. The same pair of leaves as before gives
+$t_m\le\rho T_q$ for $m\ge2$, and the norm gives this for $m=1$.
+Since $m\le4^q$, we have
+\[
+ t_m\le \tfrac12 b_h(4^q)\le\tfrac12\xi(hm)<\xi(hm).
+\]
+Hence no $m$ satisfies \eqref{eq:admit}.
+
+Finally suppose $\xi$ is nonincreasing. If \eqref{eq:sample} holds, setting $h=1$ gives convergence of $\sum_{j\ge0}2^j\xi(4^j)$,
+since only finitely many terms can be capped at one before multiplication
+by $2^j$. Integration over $[4^j,4^{j+1}]$ now gives \eqref{eq:integral}.
+Conversely, for any $h>0$, the terms with $r=h4^j<4$ in
+\eqref{eq:sample} sum to at most $4$, including the factor $\sqrt h$.
+For $r\ge4$ each term satisfies
+\[
+  \sqrt r\, b_h(4^j)\le\sqrt r\,\xi(r)
+  \le\int_{r/4}^r \xi(u)\,\frac{du}{\sqrt u}.
+\]
+The intervals have disjoint interiors, so \eqref{eq:integral} implies the uniform bound.
+The logarithmic example follows by integrating
+$1/(u(\log(eu))^p)$ for $p\ge0$, and comparison with $p=0$
+excludes negative $p$.
+\end{proof}
+
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, drafted the
+manuscript, wrote the Lean code and performed internal AI reviews.
+No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ACS} J. Abrahamson, B. Csaba and A. Shokoufandeh,
+\href{https://www.math.u-szeged.hu/~csaba/cikkek/random.pdf}{\emph{Optimal random matchings on trees and applications}},
+Lecture Notes in Comput. Sci. \textbf{5171} (2008), 254--265.
+\bibitem{MV} S. Mendelson and R. Vershynin,
+\href{https://arxiv.org/abs/math/0306314}{\emph{Remarks on the geometry of coordinate projections in $\mathbb R^n$}},
+Israel J. Math. \textbf{140} (2004), 203--220.
+\bibitem{Naor} A. Naor, \emph{Extension, Separation and Isomorphic Reverse
+Isoperimetry}, \href{https://arxiv.org/abs/2112.11523v5}{arXiv:2112.11523v5}
+(2024), pp.~52--53.
+\bibitem{RV} M. Rudelson and R. Vershynin,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n2-p06.pdf}{\emph{Combinatorics of random processes and sections of convex bodies}},
+Ann. of Math. (2) \textbf{164} (2006), 603--648.
+\bibitem{Tal} M. Talagrand,
+\href{https://doi.org/10.1007/BF01231880}{\emph{Type, infratype and the Elton--Pajor theorem}},
+Invent. Math. \textbf{107} (1992), 41--59.
+\bibitem{Tal04} M. Talagrand,
+\href{https://doi.org/10.1007/BF02803497}{\emph{Type and infratype in symmetric sequence spaces}},
+Israel J. Math. \textbf{143} (2004), 157--180.
+\end{thebibliography}
+\end{document}
